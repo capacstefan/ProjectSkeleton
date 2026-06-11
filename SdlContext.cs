@@ -5,6 +5,7 @@ using Silk.NET.Core.Contexts;
 
 namespace TheAdventure;
 
+
 public class SdlContext : INativeContext
 {
     private readonly IntPtr _nativeLibrary;
@@ -27,6 +28,7 @@ public class SdlContext : INativeContext
         }
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
         {
+            // macOS has a different library filename and path.
             _nativeLibrary = NativeLibrary.Load(Path.Combine(runtimesPath, "osx", "native", "libSDL2-2.0.dylib"));
             return;
         }
@@ -60,6 +62,7 @@ public class SdlContext : INativeContext
 
     public IntPtr GetProcAddress(string proc, int? slot = null)
     {
+        // Resolve the SDL function pointer from the loaded native library.
         return NativeLibrary.GetExport(_nativeLibrary, proc);
     }
 
